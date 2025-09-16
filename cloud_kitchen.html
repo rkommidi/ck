@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Kitchen</title>
+    <style>
+        body {
+            background-color: #fcc6bb;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        nav {
+            background-color: #ffe6e6;
+            margin: 25px 50px;
+            padding: 20px;
+            font-weight: bold;
+        }
+
+        .container {
+            display: flex;
+            height: 100%;
+        }
+
+        .tableContainer {
+            display: inline;
+        }
+
+        #homeImage {
+            height: 100%;
+            width: 100%;
+        }
+
+        th {
+            background-color: #934d53;
+        }
+
+        table, tr, td,th {
+            border: 1px solid #194481; 
+            padding: 12px;
+            text-align: left;
+            width: 600px;
+        }
+
+        .bar {
+            background-color: #934d53;
+            overflow: hidden;
+            font-size: 1.5pc;
+        }
+
+        .bar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+
+        .couponContainer{
+            width: 70%;
+            margin: 1px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: #ffa285;
+            text-align:center;
+        }
+        .coupon-controls {
+            margin: 10px 0;
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        .coupon-controls button {
+            padding: 8px 12px;
+            background: #934d53;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .coupon {
+            margin: 12px 0;
+            padding: 10px;
+            border-radius: 6px;
+            background: #fff7f6;
+        }
+
+        .loginContainer{
+                background-color: #fff;
+                padding: 20px 30px;
+                border-radius: 5px;
+                box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+                width: 600px;
+        
+        }
+
+        #submitButton {
+            width: 100%;
+            padding: 10px;
+            background-color: #ffa285;
+            color: white;
+            border: none;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+
+        .formField {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+        }        
+
+    </style>
+</head>
+<body>
+    <h1><i>Cloud Kitchen</i></h1>
+    <nav class="bar">
+        <a href="#" id="homeLink">Home</a>
+        <a href="#" id="menuLink">Menu</a>
+        <a href="#" id="couponsLink">Coupons</a>
+        <a href="#" id="loginLink">Login</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="homeContainer">
+            <img id="homeImage" src="https://cdn.mos.cms.futurecdn.net/L5LwYrPzK5MvxTVFT9yq2d.jpg" alt="Indian Cusine">
+       </div>       
+
+        <div class="loginContainer">
+            <h2>Admin Login</h2>
+            <form action="" method="post" >
+                Username <input class="formField" type="text" id="username" name="username">
+                Password <input class="formField" type="password" id="password" name="password">
+                <input id="submitButton" type="submit" value="Login" onclick="return verifyLogin()">
+            </form>
+        </div>
+
+        <div class="tableContainer">
+        <h1><i>Today's Menu</i></h1>
+            <table>
+                <tr>
+                    <th>Dish</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Calories</th>
+                </tr>
+                <tr>
+                    <td>Butter Chicken</td>
+                    <td>Main</td>
+                    <td>20$</td>
+                    <td>250cl</td>
+                </tr>
+                <tr>
+                    <td>Paneer Tikka</td>
+                    <td>Main</td>
+                    <td>15$</td>
+                    <td>200cl</td>
+                </tr>
+                <tr>
+                    <td>Chicken Biryani</td>
+                    <td>Main</td>
+                    <td>25$</td>
+                    <td>300cl</td>
+                </tr>
+                <tr>
+                    <td>Chicken Tikka</td>
+                    <td>Starter</td>
+                    <td>15$</td>
+                    <td>150cl</td>
+                </tr>
+                <tr>
+                    <td>Paneer65</td>
+                    <td>Starter</td>
+                    <td>12$</td>
+                    <td>120cl</td>    
+                </tr>
+                <tr>
+                    <td>Apricot Delight</td>
+                    <td>Dessert</td>
+                    <td>15$</td>
+                    <td>300cl</td>
+                </tr>
+            </table>
+        </div>
+
+        <div class="couponContainer">
+            <h2><i><b>Today's Deals</b></i></h2>
+            <div class="coupon-controls">
+                <button id="addDealBtn" type="button">Add Deal</button>
+                <button id="removeDealBtn" type="button">Remove Last Deal</button>
+            </div>
+            <div class="coupon">
+                <h2>20% off on all starters</h2>
+                <p>use code <b>FOOD20</b></p>
+                <p class="expiry">Expires: Aug 28,2025</p>
+            </div>
+            <div class="coupon">
+                <h2>Buy 1 Get 1 Free Dessert</h2>
+                <p>use code <b>DESSERTFREE</b></p>
+                <p class="expiry">Expires: Sep 1,2025</p>
+            </div>
+            <div>
+                <h2>5% off on entire order if you register</h2>
+                <p>use code <b>CLOUDKITCHEN</b></p>
+                <P class="expiry">Expires: Sep 30,2025</P>
+            </div>
+        </div>        
+
+
+    </div>
+</table>
+<script>
+    
+    function verifyLogin() {
+        const u = document.getElementById('username').value;
+        const p = document.getElementById('password').value;
+        if (!u && !p) {
+            alert('Please enter both username and password.');
+            document.getElementById('username').focus();
+            return false;
+        }else if (!u) {
+            alert('Please enter your username.');
+            document.getElementById('username').focus();
+            return false;
+        } else if (!p) {
+            alert('Please enter your password.');
+            document.getElementById('password').focus();
+            return false;
+        }
+        alert('Login successful!');
+        return false;
+    }
+    
+
+    const addDealBtn = document.getElementById('addDealBtn');
+    const removeDealBtn = document.getElementById('removeDealBtn');
+    const couponContainer = document.querySelector('.couponContainer');
+
+    addDealBtn.addEventListener('click', function () {
+        const title = prompt('Enter deal title (e.g. 20% off on starters):');
+        if (!title) return;
+        const code = prompt('Enter coupon code (e.g. FOOD20):') || '';
+        const expiry = prompt('Enter expiry (e.g. Sep 30,2025):') || '';
+        const div = document.createElement('div');
+        div.className = 'coupon';
+        div.innerHTML = '<h2>' + title + '</h2>' +
+                        '<p>use code <b>' + code + '</b></p>' +
+                        '<p class="expiry">Expires: ' + expiry + '</p>';
+        couponContainer.appendChild(div);
+    });
+
+    removeDealBtn.addEventListener('click', function () {
+        const coupons = couponContainer.querySelectorAll('.coupon');
+        if (coupons.length === 0) {
+            alert('No deals to remove.');
+            return;
+        }
+        const last = coupons[coupons.length - 1];
+        const title = last.querySelector('h2') ? last.querySelector('h2').textContent : 'this deal';
+        if (confirm('Remove last deal: "' + title + '"?')) {
+            last.remove();
+        }
+    });
+
+    const homeLink = document.getElementById("homeLink");
+    const menuLink = document.getElementById("menuLink");
+    const couponsLink = document.getElementById("couponsLink");
+    const loginLink = document.getElementById("loginLink");
+
+    const homeDiv = document.querySelector(".homeContainer");
+    const menuDiv = document.querySelector(".tableContainer");
+    const couponsDiv = document.querySelector(".couponContainer");
+    const loginDiv = document.querySelector(".loginContainer");
+
+    homeLink.addEventListener("click", function(e) {
+        e.preventDefault();
+        homeDiv.style.display = "block";
+        menuDiv.style.display = "none";
+        couponsDiv.style.display = "none";
+        loginDiv.style.display = "none";
+    });
+
+    menuLink.addEventListener("click", function(e) {
+        e.preventDefault();
+        homeDiv.style.display = "none";
+        menuDiv.style.display = "block";
+        couponsDiv.style.display = "none";
+        loginDiv.style.display = "none";
+    });
+
+    couponsLink.addEventListener("click", function(e) {
+        e.preventDefault();
+        homeDiv.style.display = "none";
+        menuDiv.style.display = "none";
+        couponsDiv.style.display = "block";
+        loginDiv.style.display = "none";
+    });
+
+    loginLink.addEventListener("click", function(e) {
+        e.preventDefault();
+        homeDiv.style.display = "none";
+        menuDiv.style.display = "none";
+        couponsDiv.style.display = "none";
+        loginDiv.style.display = "block";
+    });
+
+    // Show home by default
+    homeDiv.style.display = "block";
+    menuDiv.style.display = "none";
+    couponsDiv.style.display = "none";
+    loginDiv.style.display = "none";
+
+</script>
+</body>
+</html>
